@@ -68,6 +68,7 @@
     </script>
     <script src="js/nav.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/motion.js" defer></script>
     <script src="js/contact.js" defer></script>
 
     <script type="application/ld+json">
@@ -91,17 +92,14 @@
     </script>
 
     <!-- ======================================================================
-       TODO BEFORE LAUNCH (search this file for "TODO"):
+       STILL TO DO BEFORE LAUNCH (search this file for "TODO"):
        1. About text: rewrite in your own words
-       2. Education: replace [Institution name]
-       3. Email, LinkedIn: replace the placeholder addresses (contact section and footer)
-       4. Project cards: replace each "#" link with the real live demo / code / case study URL
-       5. Project cards: replace the screenshot placeholders with your own images
-       6. Résumé: replace assets/Muhammad-Akash-Resume.pdf (currently a placeholder) with your own PDF
-       7. Contact form: replace YOUR_FORM_ID in the form action (Formspree) and the fallback email
+       2. Résumé: replace assets/Muhammad-Akash-Resume.pdf (currently a placeholder) with your own PDF
+       3. Screenshots: run "npm run screenshots", then add golden-spoon-before.webp (see README)
        ====================================================================== -->
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header" data-site-header>
@@ -176,7 +174,9 @@
                 currently expanding into full-stack and mobile development.
               </p>
               <div class="hero-actions">
-                <a class="btn btn-primary" href="#projects">Explore projects</a>
+                <a class="btn btn-primary" href="#projects" data-magnetic
+                  >Explore projects</a
+                >
                 <a class="btn btn-secondary" href="#contact">Contact me</a>
                 <a
                   class="btn btn-ghost"
@@ -239,7 +239,7 @@
               <article class="card reveal">
                 <h3>BS Information Technology</h3>
                 <p class="mt-1">
-                  <!-- TODO: your institution -->[Institution name]
+                  Bahauddin Zakariya University, Multan (PAKISTAN)
                 </p>
                 <p class="mt-4">
                   <span class="tag tag-accent">Expected graduation 2027</span>
@@ -280,6 +280,7 @@
                 <li class="tag">Tailwind CSS</li>
                 <li class="tag">Responsive design</li>
                 <li class="tag">Accessibility basics</li>
+                <li class="tag">Figma to code</li>
               </ul>
             </div>
             <div
@@ -288,7 +289,7 @@
               <h3>Data and APIs</h3>
               <ul class="tag-list">
                 <li class="tag">Fetch / REST APIs</li>
-                <li class="tag">Open-Meteo API</li>
+                <li class="tag">Formspree forms</li>
               </ul>
             </div>
             <div
@@ -321,36 +322,49 @@
         <div class="container-site">
           <div class="section-head">
             <h2 id="projects-h">Featured projects</h2>
-            <p>Things I've built to learn, each with a short case study.</p>
+            <p>Three projects, each with a write-up of how it was made.</p>
           </div>
-          <!-- TODO: replace every href="#" below with the real URL, and swap each placeholder for <img class="project-card__media" src="assets/img/..." alt="..." width="1280" height="800" loading="lazy"> -->
-          <ul class="grid-12 list-none p-0">
+          <ul class="grid-12 list-none p-0" data-stagger>
             <li class="col-span-12 md:col-span-6 lg:col-span-4">
               <article class="card card-interactive project-card reveal h-full">
-                <div
-                  class="project-card__placeholder"
-                  role="img"
-                  aria-label="Screenshot placeholder for Nexora AI"
-                >
-                  Screenshot goes here
+                <div class="project-card__media-wrap">
+                  <img
+                    class="project-card__media"
+                    src="assets/img/dayloom-desktop.webp"
+                    alt="Dayloom home page with the headline Plan your day, Dayloom handles the rest, and a preview of a daily plan"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="project-card__cue" aria-hidden="true"
+                    >View case study</span
+                  >
                 </div>
                 <div class="project-card__body">
-                  <h3>Nexora AI</h3>
-                  <p>Premium AI productivity SaaS landing page.</p>
+                  <h3>Dayloom</h3>
+                  <p>
+                    SaaS landing page for a daily planning tool, with light and
+                    dark themes and a full set of supporting pages.
+                  </p>
                   <ul class="tag-list">
                     <li class="tag">HTML</li>
-                    <li class="tag">CSS</li>
-                    <li class="tag">Responsive design</li>
+                    <li class="tag">Tailwind CSS</li>
+                    <li class="tag">JavaScript</li>
                   </ul>
                   <div class="project-card__links">
-                    <a class="link-action" href="#"
-                      >Live demo<span class="sr-only"> of Nexora AI</span></a
+                    <a
+                      class="link-action"
+                      href="https://muhammadakashcodes.github.io/dayloom/"
+                      >Live demo<span class="sr-only"> of Dayloom</span></a
                     >
-                    <a class="link-action" href="#"
-                      >Code<span class="sr-only"> for Nexora AI</span></a
+                    <a
+                      class="link-action"
+                      href="https://github.com/muhammadakashcodes/dayloom"
+                      >Code<span class="sr-only"> for Dayloom</span></a
                     >
-                    <a class="link-action" href="projects/nexora-ai/index.html"
-                      >Case study<span class="sr-only"> for Nexora AI</span></a
+                    <a class="link-action link-stretch" href="projects/dayloom/"
+                      >Case study<span class="sr-only"> for Dayloom</span></a
                     >
                   </div>
                 </div>
@@ -358,40 +372,49 @@
             </li>
             <li class="col-span-12 md:col-span-6 lg:col-span-4">
               <article class="card card-interactive project-card reveal h-full">
-                <div
-                  class="project-card__placeholder"
-                  role="img"
-                  aria-label="Screenshot placeholder for Interactive Calculator"
-                >
-                  Screenshot goes here
+                <div class="project-card__media-wrap">
+                  <img
+                    class="project-card__media"
+                    src="assets/img/golden-spoon-desktop.webp"
+                    alt="The Golden Spoon home page with the headline Slow-cooked classics, served with quiet luxury, and Call now and View menu buttons"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="project-card__cue" aria-hidden="true"
+                    >View case study</span
+                  >
                 </div>
                 <div class="project-card__body">
-                  <h3>Interactive Calculator</h3>
+                  <h3>The Golden Spoon</h3>
                   <p>
-                    Dark minimalist calculator with history and keyboard
-                    support.
+                    Restaurant website rebuilt from an outdated, desktop-only
+                    site: tabbed menu, gallery, hours, map and table requests.
                   </p>
                   <ul class="tag-list">
                     <li class="tag">HTML</li>
-                    <li class="tag">CSS</li>
+                    <li class="tag">Tailwind CSS</li>
                     <li class="tag">JavaScript</li>
                   </ul>
                   <div class="project-card__links">
-                    <a class="link-action" href="#"
+                    <a
+                      class="link-action"
+                      href="https://muhammadakashcodes.github.io/goldenSpoon/"
                       >Live demo<span class="sr-only">
-                        of Interactive Calculator</span
-                      ></a
-                    >
-                    <a class="link-action" href="#"
-                      >Code<span class="sr-only">
-                        for Interactive Calculator</span
+                        of The Golden Spoon</span
                       ></a
                     >
                     <a
                       class="link-action"
-                      href="projects/interactive-calculator/index.html"
+                      href="https://github.com/muhammadakashcodes/goldenSpoon"
+                      >Code<span class="sr-only"> for The Golden Spoon</span></a
+                    >
+                    <a
+                      class="link-action link-stretch"
+                      href="projects/golden-spoon/"
                       >Case study<span class="sr-only">
-                        for Interactive Calculator</span
+                        for The Golden Spoon</span
                       ></a
                     >
                   </div>
@@ -400,45 +423,52 @@
             </li>
             <li class="col-span-12 md:col-span-6 lg:col-span-4">
               <article class="card card-interactive project-card reveal h-full">
-                <div
-                  class="project-card__placeholder"
-                  role="img"
-                  aria-label="Screenshot placeholder for Weather App"
-                >
-                  Screenshot goes here
+                <div class="project-card__media-wrap">
+                  <img
+                    class="project-card__media"
+                    src="assets/img/law-firm-site-desktop.webp"
+                    alt="Francis George law firm home page with a portrait of the solicitor advocate and the headline Francis George, Solicitor Advocate"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="project-card__cue" aria-hidden="true"
+                    >View case study</span
+                  >
                 </div>
                 <div class="project-card__body">
-                  <h3>Weather App</h3>
+                  <h3>Francis George Law Firm</h3>
                   <p>
-                    Real-time weather app with a weather-adaptive theme, built
-                    on live Open-Meteo data.
+                    Law firm website built from a Figma design, with lawyer
+                    profiles, a blog and a consultation form.
                   </p>
                   <ul class="tag-list">
                     <li class="tag">HTML</li>
                     <li class="tag">CSS</li>
                     <li class="tag">JavaScript</li>
-                    <li class="tag">Open-Meteo API</li>
+                    <li class="tag">Figma</li>
                   </ul>
                   <div class="project-card__links">
-                    <a class="link-action" href="#"
-                      >Live demo<span class="sr-only"> of Weather App</span></a
-                    >
-                    <a class="link-action" href="#"
-                      >Live demo<span class="sr-only"> of Weather App</span></a
-                    >
-                    <a class="link-action" href="#"
-                      >Code<span class="sr-only"> for Weather App</span></a
-                    >
-                    <a class="link-action" href="projects/weather-app/"
-                      >Case study<span class="sr-only">
-                        for Weather App</span
+                    <a
+                      class="link-action"
+                      href="https://muhammadakashcodes.github.io/lawFirmSite/"
+                      >Live demo<span class="sr-only">
+                        of Francis George Law Firm</span
                       ></a
                     >
                     <a
                       class="link-action"
-                      href="projects/weather-app/index.html"
+                      href="https://github.com/muhammadakashcodes/lawFirmSite"
+                      >Code<span class="sr-only">
+                        for Francis George Law Firm</span
+                      ></a
+                    >
+                    <a
+                      class="link-action link-stretch"
+                      href="projects/law-firm-site/"
                       >Case study<span class="sr-only">
-                        for Weather App</span
+                        for Francis George Law Firm</span
                       ></a
                     >
                   </div>
@@ -446,20 +476,14 @@
               </article>
             </li>
           </ul>
-
-          <!-- More projects -->
           <div
             class="card reveal mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
-              <h3>More projects</h3>
-              <p class="mt-1">
-                Smaller builds and experiments, with filters by type.
-              </p>
+              <h3>All projects</h3>
+              <p class="mt-1">Filter by type and read the full case studies.</p>
             </div>
-            <a class="btn btn-secondary" href="projects/index.html"
-              >View all projects</a
-            >
+            <a class="btn btn-secondary" href="projects/">View all projects</a>
           </div>
         </div>
       </section>
@@ -480,9 +504,10 @@
               </p>
               <ul class="contact-list">
                 <li>
-                  <a class="icon-link" href="mailto:your.email@example.com"
-                    ><!-- TODO: your email -->
-                    <svg
+                  <a
+                    class="icon-link"
+                    href="mailto:muhammadakashcodes@gmail.com"
+                    ><svg
                       width="20"
                       height="20"
                       viewBox="0 0 24 24"
@@ -499,7 +524,7 @@
                       />
                       <path d="M22 6l-10 7L2 6" />
                     </svg>
-                    your.email@example.com</a
+                    muhammadakashcodes@gmail.com</a
                   >
                 </li>
                 <li>
@@ -555,9 +580,8 @@
                 <li>
                   <a
                     class="icon-link"
-                    href="https://www.linkedin.com/in/your-profile"
-                    ><!-- TODO: your LinkedIn URL -->
-                    <svg
+                    href="https://www.linkedin.com/in/muhammadakashcodes"
+                    ><svg
                       width="20"
                       height="20"
                       viewBox="0 0 24 24"
@@ -580,14 +604,12 @@
             </div>
 
             <div class="col-span-12 lg:col-span-7">
-              <!-- TODO: create a free Formspree form, then replace YOUR_FORM_ID in action with its ID.
-                 Also replace the fallback email below. -->
               <form
                 class="card reveal grid gap-6"
                 method="post"
-                action="https://formspree.io/f/YOUR_FORM_ID"
+                action="https://formspree.io/f/xqpqnnrj"
                 data-contact-form
-                data-fallback-email="your.email@example.com"
+                data-fallback-email="muhammadakashcodes@gmail.com"
                 novalidate
               >
                 <div class="field">
@@ -689,9 +711,11 @@
                 <a href="https://github.com/muhammadakashcodes">GitHub</a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/muhammadakashcodes"
+                  >LinkedIn</a
+                >
               </li>
-              <li><a href="mailto:your.email@example.com">Email</a></li>
+              <li><a href="mailto:muhammadakashcodes@gmail.com">Email</a></li>
             </ul>
           </div>
         </div>

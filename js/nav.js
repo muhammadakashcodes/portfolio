@@ -92,4 +92,41 @@
       observer.observe(t);
     });
   }
+
+  /* ----- Sliding indicator under the current or hovered link (desktop) ----- */
+  var navList = header.querySelector('.nav-list');
+  if (navList && panel) {
+    var indicator = document.createElement('span');
+    indicator.className = 'nav-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    panel.appendChild(indicator);
+
+    var wide = window.matchMedia('(min-width: 768px)');
+    var hovered = null;
+
+    var place = function (link) {
+      if (!link || !wide.matches) { navList.classList.remove('has-indicator'); return; }
+      var p = panel.getBoundingClientRect();
+      var l = link.getBoundingClientRect();
+      indicator.style.setProperty('--ix', l.left - p.left + 12 + 'px');
+      indicator.style.setProperty('--iy', l.bottom - p.top - 2 + 'px');
+      indicator.style.setProperty('--iw', String(Math.max(l.width - 24, 0)));
+      navList.classList.add('has-indicator');
+    };
+    var refresh = function () { place(hovered || navList.querySelector('.nav-link[aria-current]')); };
+
+    navList.querySelectorAll('.nav-link').forEach(function (a) {
+      a.addEventListener('mouseenter', function () { hovered = a; refresh(); });
+      a.addEventListener('focus', function () { hovered = a; refresh(); });
+      a.addEventListener('mouseleave', function () { hovered = null; refresh(); });
+      a.addEventListener('blur', function () { hovered = null; refresh(); });
+    });
+    if ('MutationObserver' in window) {
+      new MutationObserver(refresh).observe(navList, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+    }
+    window.addEventListener('resize', refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    refresh();
+    requestAnimationFrame(function () { indicator.classList.add('is-ready'); });
+  }
 })();

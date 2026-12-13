@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Motion system: premium, restrained, and fully optional.
+   Rules: only opacity and transform animate; hover effects need a mouse;
+   everything that moves is switched off for prefers-reduced-motion.
+   ========================================================================== */
+@layer components {
+
+  /* ---------- Buttons: lift, glow, light sweep, press ---------- */
+  .btn { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.2) 50%, transparent 65%);
+    transform: translateX(-120%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn {
+      transition: transform var(--dur-base) var(--ease-premium),
+                  box-shadow var(--dur-base) var(--ease-premium),
+                  background-color var(--dur-fast) var(--ease),
+                  border-color var(--dur-fast) var(--ease),
+                  color var(--dur-fast) var(--ease);
+      transform: translate(var(--mx, 0px), var(--my, 0px));
+    }
+    .btn:active { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(0.98); }
+    .btn-primary:focus-visible::after { transform: translateX(120%); transition: transform 700ms var(--ease-premium); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .btn:hover { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 1px)); }
+    .btn-primary:hover { box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--accent) 75%, transparent); }
+    .btn-primary:hover::after { transform: translateX(120%); transition: transform 700ms var(--ease-premium); }
+  }
+
+  /* ---------- Interactive cards: cursor spotlight and border glow ---------- */
+  .card-interactive { position: relative; isolation: isolate; }
+  .card-interactive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--px, 50%) var(--py, 0%), color-mix(in srgb, var(--accent-text) 16%, transparent), transparent 70%);
+    transition: opacity var(--dur-slow) var(--ease-premium);
+  }
+  @media (hover: hover) {
+    .card-interactive:hover::before,
+    .card-interactive:focus-within::before { opacity: 1; }
+    .card-interactive:hover,
+    .card-interactive:focus-within { border-color: color-mix(in srgb, var(--accent-text) 45%, var(--border-control)); }
+  }
+
+  /* ---------- Project cards: whole card is a link, image zooms slowly ---------- */
+  .project-card__media-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border);
+  }
+  .project-card__media-wrap .project-card__media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    object-fit: cover;
+    object-position: top;
+  }
+  .project-card__cue {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-control);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--text);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity var(--dur-base) var(--ease-premium), transform var(--dur-base) var(--ease-premium);
+  }
+  .project-card:hover .project-card__cue,
+  .project-card:focus-within .project-card__cue { opacity: 1; transform: none; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card__media-wrap .project-card__media { transition: transform 900ms var(--ease-premium); }
+    .project-card:hover .project-card__media { transform: scale(1.05); }
+  }
+  .link-stretch:focus-visible { outline: none; }
+  .link-stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-card); }
+  .link-stretch:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .project-card__links a:not(.link-stretch) { position: relative; z-index: 2; }
+
+  /* ---------- Links ---------- */
+  .link-action {
+    text-underline-offset: 0.2em;
+    transition: color var(--dur-fast) var(--ease), text-underline-offset var(--dur-base) var(--ease-premium);
+  }
+  .link-action:hover { text-underline-offset: 0.4em; }
+
+  /* ---------- Header: frosted glass once you scroll ---------- */
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--surface-raised) 80%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+  .site-header.menu-open { background: var(--surface-raised); }
+
+  /* ---------- Nav: sliding indicator (desktop, added by nav.js) ---------- */
+  .nav-indicator { display: none; }
+  @media (min-width: 768px) {
+    .nav-panel { position: relative; }
+    .nav-indicator {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-text);
+      transform-origin: 0 50%;
+      transform: translate(var(--ix, 0px), var(--iy, 0px)) scaleX(var(--iw, 0));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nav-list.has-indicator ~ .nav-indicator { opacity: 1; }
+    .nav-list.has-indicator .nav-link[aria-current] { box-shadow: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-indicator.is-ready { transition: transform 450ms var(--ease-premium), opacity var(--dur-fast) var(--ease); }
+    }
+  }
+
+  /* ---------- Hero: one staggered entrance and a slow ambient glow ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes rise-move { from { transform: translateY(18px); } to { transform: none; } }
+    @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-4%, 3%, 0) scale(1.08); } }
+    .hero .status-chip { animation: rise 800ms var(--ease-premium) both; }
+    .hero .eyebrow { animation: rise 800ms var(--ease-premium) 80ms both; }
+    /* Large text only moves, never fades, so the page paints at full speed */
+    .hero h1 { animation: rise-move 900ms var(--ease-premium) 140ms both; }
+    .hero .hero-lead { animation: rise-move 900ms var(--ease-premium) 260ms both; }
+    .hero .hero-actions { animation: rise 800ms var(--ease-premium) 380ms both; }
+    .hero-glow { animation: drift 22s ease-in-out infinite alternate; }
+  }
+
+  /* ---------- Scroll reveals: staggered fade-up, and image wipe ---------- */
+  /* Reserve the line for the filter result count so the list does not jump when it fills in */
+  .js .filter-count { min-height: 1.5rem; }
+
+  .js .reveal {
+    transition: opacity 800ms var(--ease-premium) var(--d, 0ms), transform 800ms var(--ease-premium) var(--d, 0ms);
+  }
+  .shot-frame { display: block; border-radius: var(--radius-panel); overflow: hidden; }
+  /* The wipe is on the image inside the frame: the frame itself stays unclipped so
+     IntersectionObserver can still see it and start the reveal. */
+  .js .reveal-wipe > img {
+    clip-path: inset(0 0 100% 0 round var(--radius-panel));
+    transition: clip-path 1000ms var(--ease-premium);
+  }
+  .js .reveal-wipe.is-visible > img { clip-path: inset(0 0 0 0 round var(--radius-panel)); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal-wipe > img { clip-path: none; }
+  }
+
+  /* ---------- Scroll progress line (CSS only, where supported) ---------- */
+  .scroll-progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes scroll-grow { to { transform: scaleX(1); } }
+      .scroll-progress {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 60;
+        background: linear-gradient(90deg, var(--accent), var(--accent-text));
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        animation: scroll-grow linear both;
+        animation-timeline: scroll(root block);
+        pointer-events: none;
+      }
+    }
+  }
+
+  /* ---------- Form fields: soft focus glow ---------- */
+  .input { transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease-premium); }
+  .input:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent); }
+
+  /* ==========================================================================
+     Case-study pieces
+     ========================================================================== */
+  .meta-grid { grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .meta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .shot--mobile { max-width: 20rem; margin-inline: auto; }
+  .prose-flow h3 { font-size: 1.125rem; }
+  .prose-flow > * + h3 { margin-top: 2rem; }
+  .prose-flow > h3 + p { margin-top: 0.5rem; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 768px) { .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat__value { font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+  .stat__label { margin-top: 0.5rem; color: var(--text-2); }
+
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table caption { padding-bottom: 0.75rem; text-align: left; font-size: var(--fs-small); color: var(--text-3); }
+  .data-table th, .data-table td { padding: 0.75rem 0.5rem; text-align: left; border-bottom: 1px solid var(--border); }
+  .data-table thead th { font-size: var(--fs-small); font-weight: 500; color: var(--text-3); }
+  .data-table tbody th { font-weight: 500; color: var(--text); }
+  .data-table td { color: var(--text-2); }
+  .data-table td:last-child { font-weight: 700; color: var(--accent-text); }
+  .data-table tbody tr:last-child > * { border-bottom: 0; }
+}
+
+/* ---------- Page-to-page cross-fade (supporting browsers only; must sit outside the layer) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+}

@@ -57,6 +57,9 @@
     list-style: none;
   }
   .icon-link {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
@@ -466,4 +469,8 @@
     font-size: 1.25rem;
     font-weight: 700;
   }
+}
+
+@layer components {
+  .contact-list li { min-width: 0; }
 }

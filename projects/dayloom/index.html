@@ -8,28 +8,25 @@
     />
     <meta name="theme-color" content="#0B0D10" />
     <meta name="color-scheme" content="dark" />
-    <title>Weather App case study | Muhammad Akash</title>
+    <title>Dayloom case study | Muhammad Akash</title>
     <meta
       name="description"
-      content="Case study: Weather App, a real-time weather application with a weather-adaptive theme built with vanilla JavaScript and the Open-Meteo API."
+      content="Case study: Dayloom, a SaaS landing page with light and dark themes, built with HTML, Tailwind CSS and vanilla JavaScript by Muhammad Akash."
     />
     <link
       rel="canonical"
-      href="https://muhammadakashcodes.github.io/portfolio/projects/weather-app/"
+      href="https://muhammadakashcodes.github.io/portfolio/projects/dayloom/"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Muhammad Akash" />
-    <meta
-      property="og:title"
-      content="Weather App case study | Muhammad Akash"
-    />
+    <meta property="og:title" content="Dayloom case study | Muhammad Akash" />
     <meta
       property="og:description"
-      content="Case study: Weather App, a real-time weather application with a weather-adaptive theme built with vanilla JavaScript and the Open-Meteo API."
+      content="Case study: Dayloom, a SaaS landing page with light and dark themes, built with HTML, Tailwind CSS and vanilla JavaScript by Muhammad Akash."
     />
     <meta
       property="og:url"
-      content="https://muhammadakashcodes.github.io/portfolio/projects/weather-app/"
+      content="https://muhammadakashcodes.github.io/portfolio/projects/dayloom/"
     />
     <meta
       property="og:image"
@@ -50,7 +47,6 @@
       type="image/png"
     />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-
     <link
       rel="preload"
       href="../../assets/fonts/manrope-latin-wght-normal.woff2"
@@ -71,11 +67,11 @@
     </script>
     <script src="../../js/nav.js" defer></script>
     <script src="../../js/main.js" defer></script>
-    <!-- TODO: replace the "#" links (live demo, code), the screenshot placeholders, and every [bracketed] sentence -->
+    <script src="../../js/motion.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
-
     <header class="site-header" data-site-header>
       <div class="container-site site-header__inner">
         <a class="nav-brand" href="../../index.html" aria-label="Akash, home"
@@ -141,41 +137,47 @@
         </nav>
       </div>
     </header>
-
     <main id="main">
       <section id="top" class="case-header" aria-labelledby="case-h">
         <div class="container-site">
           <a class="link-action" href="../">Back to all projects</a>
-          <h1 id="case-h" class="mt-4">Weather App</h1>
+          <h1 id="case-h" class="mt-4">Dayloom</h1>
           <p class="case-lead">
-            A real-time weather app whose look adapts to the weather, built with
-            vanilla JavaScript and the Open-Meteo API.
+            A landing page and supporting pages for a daily planning tool, built
+            with semantic HTML, Tailwind CSS and vanilla JavaScript.
           </p>
           <div class="case-actions">
-            <a class="btn btn-primary" href="#"
-              >Live demo<span class="sr-only"> of Weather App</span></a
+            <a
+              class="btn btn-primary"
+              href="https://muhammadakashcodes.github.io/dayloom/"
+              >Live demo<span class="sr-only"> of Dayloom</span></a
             >
-            <a class="btn btn-secondary" href="#"
-              >View code<span class="sr-only"> for Weather App</span></a
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/muhammadakashcodes/dayloom"
+              >View code<span class="sr-only"> for Dayloom</span></a
             >
           </div>
           <dl class="card meta-grid mt-10">
             <div>
               <dt>Type</dt>
-              <dd>JavaScript app with API</dd>
+              <dd>SaaS landing page</dd>
             </div>
             <div>
               <dt>Role</dt>
               <dd>Solo: design and development</dd>
             </div>
             <div>
+              <dt>Scope</dt>
+              <dd>Landing page plus six supporting pages</dd>
+            </div>
+            <div>
               <dt>Stack</dt>
               <dd>
                 <ul class="tag-list mt-1">
                   <li class="tag">HTML</li>
-                  <li class="tag">CSS</li>
+                  <li class="tag">Tailwind CSS</li>
                   <li class="tag">JavaScript</li>
-                  <li class="tag">Open-Meteo API</li>
                 </ul>
               </dd>
             </div>
@@ -194,9 +196,12 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <p>
-                A weather application that fetches live data from the Open-Meteo
-                public API and shows it in a responsive interface whose look
-                changes with the conditions.
+                Dayloom is a product site for a tool that turns tasks, notes and
+                meetings into a clear daily plan. It has a landing page that
+                explains the product, plus sign-up, contact, about, privacy,
+                terms and 404 pages. The landing page leads with a preview of a
+                day plan, then moves through features, a four-step workflow,
+                benefits, pricing, an FAQ and a final call to action.
               </p>
             </div>
           </div>
@@ -211,10 +216,10 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <p>
-                Learn to work with a real API from end to end: request data,
-                handle slow or failed responses, and turn JSON into a clear
-                interface, while making the whole app responsive and usable by
-                keyboard.
+                Make a SaaS page that looks like a finished, expensive product
+                and still loads fast and works for everyone: premium glass-style
+                surfaces, a light and a dark theme, full keyboard and
+                screen-reader support, and no horizontal scroll at any width.
               </p>
             </div>
           </div>
@@ -229,8 +234,8 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <p>
-                Solo project. I planned the app, designed the interface, and
-                wrote all of the HTML, CSS and JavaScript.
+                Solo project. I chose the name and direction, designed the
+                interface, and built every page and script.
               </p>
             </div>
           </div>
@@ -246,41 +251,68 @@
             <div class="prose-flow col-span-12 lg:col-span-8">
               <ul>
                 <li>
-                  Planned before coding: features, user flow, interface,
-                  components, data flow, what each part of the JavaScript is
-                  responsible for, and the folder structure.
-                </li>
-                <li>Vanilla JavaScript only, with no framework.</li>
-                <li>
-                  Data fetched with the Fetch API using Promises and
-                  async/await, then parsed from JSON and rendered with DOM
-                  manipulation.
+                  Planned the build in five steps: foundation, hero preview,
+                  features and workflow, then benefits, pricing, FAQ and scroll
+                  reveals, then the supporting pages, then final checks and SEO.
                 </li>
                 <li>
-                  Error handling for requests that fail, so the app explains
-                  what went wrong instead of breaking.
+                  A modular multi-file project (shared styles, scripts and page
+                  files) instead of one long HTML file, so the pages stay
+                  consistent.
                 </li>
                 <li>
-                  A default theme that adapts to the weather: dark at night,
-                  light by day, with cloudy and rainy looks that switch
-                  automatically.
+                  Tailwind CSS for styling and vanilla JavaScript for behavior,
+                  with no framework.
                 </li>
                 <li>
-                  A manual theme control with light, dark, or the device
-                  default.
+                  A light and a dark theme, each with its own color pairing
+                  chosen for contrast, not just inverted.
+                </li>
+                <li>Glass-style surfaces for a premium feel, kept readable.</li>
+                <li>
+                  Sign-up, contact and waitlist forms sent through Formspree, so
+                  no server is needed.
                 </li>
                 <li>
-                  Fully responsive, including the header, and fully usable by
-                  keyboard.
+                  Honest content: no invented testimonials and no unverifiable
+                  performance claims.
                 </li>
               </ul>
-              <p>What it does:</p>
-              <ul>
-                <li>Live weather data from Open-Meteo</li>
-                <li>Weather-adaptive theme (night, day, cloudy, rainy)</li>
-                <li>Manual theme: light, dark or device default</li>
-                <li>Responsive layout and keyboard access throughout</li>
-              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section border-t border-line"
+        aria-labelledby="challenges-h"
+      >
+        <div class="container-site">
+          <div class="grid-12">
+            <div class="col-span-12 lg:col-span-4">
+              <h2 id="challenges-h">Challenges and solutions</h2>
+            </div>
+            <div class="prose-flow col-span-12 lg:col-span-8">
+              <h3>Pricing without billing</h3>
+              <p>
+                There is no payment system, so showing "Buy now" buttons would
+                have been misleading. Starter is presented as open for early
+                access, and Pro and Team use "Join the waitlist" wording with a
+                note that planned prices may change.
+              </p>
+              <h3>Showing the product without a product</h3>
+              <p>
+                A landing page needs to show what the tool does. I built a
+                preview of a day plan in HTML and CSS: a list of timed tasks and
+                a suggestion that you can accept or dismiss, which makes the
+                main idea clear in the first screen.
+              </p>
+              <h3>Two themes that both read well</h3>
+              <p>
+                Each theme needed its own palette so text, buttons and surfaces
+                keep readable contrast in both light and dark, instead of
+                inverting one set of colors.
+              </p>
             </div>
           </div>
         </div>
@@ -291,33 +323,72 @@
           <div class="section-head">
             <h2 id="result-h">Result</h2>
             <p>
-              The finished app is live. Use the live demo link to try it, and
-              switch the theme to see how it adapts.
+              The finished site is live. Use the live demo button to try it at
+              your own screen size.
             </p>
           </div>
-          <!-- TODO: swap each placeholder for <img class="shot" src="../../assets/img/FILE.webp" alt="DESCRIBE WHAT IS SHOWN" width="1600" height="1000" loading="lazy"> -->
           <div class="grid-12">
             <figure class="col-span-12 md:col-span-8">
-              <div
-                class="shot-placeholder shot-placeholder--desktop"
-                role="img"
-                aria-label="Screenshot placeholder: Weather App on desktop"
-              >
-                Desktop screenshot goes here
+              <div class="shot-frame reveal-wipe">
+                <img
+                  class="shot"
+                  src="../../assets/img/dayloom-desktop.webp"
+                  alt="Dayloom home page on desktop: headline, a preview of a daily plan and a Start free button"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <figcaption>Weather App on desktop</figcaption>
+              <figcaption>Dayloom on desktop</figcaption>
             </figure>
             <figure class="col-span-12 md:col-span-4">
-              <div
-                class="shot-placeholder shot-placeholder--mobile"
-                role="img"
-                aria-label="Screenshot placeholder: Weather App on a phone"
-              >
-                Mobile screenshot goes here
+              <div class="shot-frame reveal-wipe">
+                <img
+                  class="shot shot--mobile"
+                  src="../../assets/img/dayloom-mobile.webp"
+                  alt="Dayloom home page on a phone"
+                  width="780"
+                  height="1248"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <figcaption>Weather App on a phone</figcaption>
+              <figcaption>Dayloom on a phone</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section class="section border-t border-line" aria-labelledby="access-h">
+        <div class="container-site">
+          <div class="section-head">
+            <h2 id="access-h">Accessibility and performance</h2>
+            <p>Lighthouse scores on the live site, December 2026.</p>
+          </div>
+          <ul class="stat-grid" data-stagger>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">Performance</p>
+            </li>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">Accessibility</p>
+            </li>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">Best practices</p>
+            </li>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">SEO</p>
+            </li>
+          </ul>
+          <p class="mt-8">
+            Dayloom was built to work with a keyboard and a screen reader, to
+            respect reduced-motion settings, and to avoid sideways scrolling at
+            any width.
+          </p>
         </div>
       </section>
 
@@ -329,24 +400,23 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <ul>
-                <li>Working with the Fetch API, Promises and async/await.</li>
-                <li>Reading and using JSON data from a public API.</li>
                 <li>
-                  Handling errors so a failed request does not break the
-                  interface.
+                  Planning a multi-page site as a modular project, so pages
+                  share styles and stay consistent.
                 </li>
-                <li>Using Local Storage.</li>
-                <li>Updating the page with DOM manipulation.</li>
+                <li>
+                  Writing product copy that matches what actually exists:
+                  early-access wording instead of fake billing, and no made-up
+                  claims.
+                </li>
+                <li>
+                  Designing two themes with their own color pairings instead of
+                  flipping one palette.
+                </li>
               </ul>
               <p>
-                <!-- TODO: your own words -->
-                [Write two or three sentences on what you learned that surprised
-                you.]
-              </p>
-              <p>
-                <!-- TODO: your own words -->
-                [Write two or three sentences on what you would improve or add
-                next.]
+                <!-- TODO: your own words -->[Write two or three sentences on
+                what you would improve or add next.]
               </p>
             </div>
           </div>
@@ -359,21 +429,20 @@
           <nav class="grid-12" aria-label="Project navigation">
             <a
               class="card card-interactive case-link col-span-12 md:col-span-6"
-              href="../interactive-calculator/"
+              href="../law-firm-site/"
               ><span class="case-link__label">Previous project</span
-              ><span class="case-link__title">Interactive Calculator</span></a
+              ><span class="case-link__title">Francis George Law Firm</span></a
             >
             <a
               class="card card-interactive case-link col-span-12 md:col-span-6"
-              href="../nexora-ai/"
+              href="../golden-spoon/"
               ><span class="case-link__label">Next project</span
-              ><span class="case-link__title">Nexora AI</span></a
+              ><span class="case-link__title">The Golden Spoon</span></a
             >
           </nav>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container-site">
         <div class="grid-12">
@@ -397,9 +466,11 @@
                 <a href="https://github.com/muhammadakashcodes">GitHub</a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/muhammadakashcodes"
+                  >LinkedIn</a
+                >
               </li>
-              <li><a href="mailto:your.email@example.com">Email</a></li>
+              <li><a href="mailto:muhammadakashcodes@gmail.com">Email</a></li>
             </ul>
           </div>
         </div>

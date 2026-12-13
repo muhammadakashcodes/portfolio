@@ -8,25 +8,28 @@
     />
     <meta name="theme-color" content="#0B0D10" />
     <meta name="color-scheme" content="dark" />
-    <title>Nexora AI case study | Muhammad Akash</title>
+    <title>Francis George Law Firm case study | Muhammad Akash</title>
     <meta
       name="description"
-      content="Case study: Nexora AI, a premium AI productivity landing page built with semantic HTML and plain CSS by Muhammad Akash."
+      content="Case study: a law firm website converted from the Elegant Dark Law Firm Figma design, with lawyer profiles, a blog and a consultation form. By Muhammad Akash."
     />
     <link
       rel="canonical"
-      href="https://muhammadakashcodes.github.io/portfolio/projects/nexora-ai/"
+      href="https://muhammadakashcodes.github.io/portfolio/projects/law-firm-site/"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Muhammad Akash" />
-    <meta property="og:title" content="Nexora AI case study | Muhammad Akash" />
+    <meta
+      property="og:title"
+      content="Francis George Law Firm case study | Muhammad Akash"
+    />
     <meta
       property="og:description"
-      content="Case study: Nexora AI, a premium AI productivity landing page built with semantic HTML and plain CSS by Muhammad Akash."
+      content="Case study: a law firm website converted from the Elegant Dark Law Firm Figma design, with lawyer profiles, a blog and a consultation form. By Muhammad Akash."
     />
     <meta
       property="og:url"
-      content="https://muhammadakashcodes.github.io/portfolio/projects/nexora-ai/"
+      content="https://muhammadakashcodes.github.io/portfolio/projects/law-firm-site/"
     />
     <meta
       property="og:image"
@@ -47,7 +50,6 @@
       type="image/png"
     />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-
     <link
       rel="preload"
       href="../../assets/fonts/manrope-latin-wght-normal.woff2"
@@ -68,11 +70,11 @@
     </script>
     <script src="../../js/nav.js" defer></script>
     <script src="../../js/main.js" defer></script>
-    <!-- TODO: replace the "#" links (live demo, code), the screenshot placeholders, and every [bracketed] sentence -->
+    <script src="../../js/motion.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
-
     <header class="site-header" data-site-header>
       <div class="container-site site-header__inner">
         <a class="nav-brand" href="../../index.html" aria-label="Akash, home"
@@ -138,32 +140,43 @@
         </nav>
       </div>
     </header>
-
     <main id="main">
       <section id="top" class="case-header" aria-labelledby="case-h">
         <div class="container-site">
           <a class="link-action" href="../">Back to all projects</a>
-          <h1 id="case-h" class="mt-4">Nexora AI</h1>
+          <h1 id="case-h" class="mt-4">Francis George Law Firm</h1>
           <p class="case-lead">
-            A landing page for an AI productivity product, built with semantic
-            HTML and plain CSS.
+            A multi-page law firm website converted from a Figma design, with
+            lawyer profile pages, a blog and a working consultation form.
           </p>
           <div class="case-actions">
-            <a class="btn btn-primary" href="#"
-              >Live demo<span class="sr-only"> of Nexora AI</span></a
+            <a
+              class="btn btn-primary"
+              href="https://muhammadakashcodes.github.io/lawFirmSite/"
+              >Live demo<span class="sr-only">
+                of Francis George Law Firm</span
+              ></a
             >
-            <a class="btn btn-secondary" href="#"
-              >View code<span class="sr-only"> for Nexora AI</span></a
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/muhammadakashcodes/lawFirmSite"
+              >View code<span class="sr-only">
+                for Francis George Law Firm</span
+              ></a
             >
           </div>
           <dl class="card meta-grid mt-10">
             <div>
               <dt>Type</dt>
-              <dd>Landing page</dd>
+              <dd>Website built from a Figma design</dd>
             </div>
             <div>
               <dt>Role</dt>
               <dd>Solo: design and development</dd>
+            </div>
+            <div>
+              <dt>Design source</dt>
+              <dd>Figma Community design by Naghmeh (CC BY 4.0)</dd>
             </div>
             <div>
               <dt>Stack</dt>
@@ -171,6 +184,8 @@
                 <ul class="tag-list mt-1">
                   <li class="tag">HTML</li>
                   <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">Figma</li>
                 </ul>
               </dd>
             </div>
@@ -189,9 +204,13 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <p>
-                Nexora AI is a landing page for an AI productivity platform. I
-                designed and built it from scratch using only semantic HTML and
-                plain CSS, with no framework and no animation library.
+                This is a website for Francis George, a solicitor advocate. I
+                converted the Figma Community design "Elegant Dark Law Firm
+                Website" into a working site. The homepage has a hero, practice
+                areas, an about section built on four values (loyal, trust,
+                integrity, honesty), a team section, contact details and a
+                consultation form. Each lawyer has a profile page, and there is
+                a blog page.
               </p>
             </div>
           </div>
@@ -206,10 +225,10 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <p>
-                Make a landing page that looks and behaves like a finished
-                product page: a clear hierarchy, a strong first screen, and a
-                layout that holds up from a small phone to a wide desktop, while
-                keeping the code simple enough to read and maintain.
+                Turn a design file into a production-quality website, the way a
+                client would hand it over: a Figma link and a page count. Match
+                the design closely, but make the result real, with working
+                links, a working form, readable text and accessible controls.
               </p>
             </div>
           </div>
@@ -224,8 +243,9 @@
             </div>
             <div class="prose-flow col-span-12 lg:col-span-8">
               <p>
-                Solo project. I handled the design, the HTML structure, all of
-                the CSS, and the responsive behavior.
+                Solo project. I converted the design to code, replaced the
+                placeholder text with real copy, and built the pages the design
+                only implied. The design itself is by Naghmeh.
               </p>
             </div>
           </div>
@@ -241,30 +261,64 @@
             <div class="prose-flow col-span-12 lg:col-span-8">
               <ul>
                 <li>
-                  Semantic HTML first, so the page makes sense before any CSS is
-                  applied.
+                  Read the design's styles first: the dark and gold color
+                  palette, the serif headings and sans-serif body text, and the
+                  gold gradient primary button with an outlined alternative.
+                  Each became a reusable value in the code.
                 </li>
                 <li>
-                  Mobile-first CSS, adding layout with media queries as space
-                  allows.
+                  Built the pages behind the design's buttons and links: lawyer
+                  profile pages for "Read More" and a blog page, since the Figma
+                  file showed the buttons but not the pages.
                 </li>
                 <li>
-                  CSS custom properties for colors, spacing and type, so the
-                  whole design can be adjusted from one place.
+                  A consultation form with a service selector, sent through
+                  Formspree.
                 </li>
                 <li>
-                  Flexbox and Grid for layout, with gradients, transforms,
-                  keyframe transitions and light glassmorphism for depth.
+                  Compared the build against the Figma export and fixed the
+                  differences, including lawyer name strips that cover part of
+                  the card, as in the design, and redrawn icons.
                 </li>
                 <li>
-                  Respecting <code>prefers-reduced-motion</code>, so animation
-                  is optional for people who turn it off.
-                </li>
-                <li>
-                  Keeping the content honest: no invented testimonials and no
-                  unverifiable performance claims.
+                  A mobile menu with open and close buttons, and a layout that
+                  works at every width.
                 </li>
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section border-t border-line"
+        aria-labelledby="challenges-h"
+      >
+        <div class="container-site">
+          <div class="grid-12">
+            <div class="col-span-12 lg:col-span-4">
+              <h2 id="challenges-h">Challenges and solutions</h2>
+            </div>
+            <div class="prose-flow col-span-12 lg:col-span-8">
+              <h3>Matching the design without losing readability</h3>
+              <p>
+                The design's gold gradients are beautiful but can be hard to
+                read against dark backgrounds. I kept the gold look with
+                slightly darker gradients so text stays readable.
+              </p>
+              <h3>Pages the design did not include</h3>
+              <p>
+                A Figma file shows a "Read More" button without showing the page
+                behind it. I decided what those pages should contain and built
+                them as full lawyer profiles and a blog page, so no link is a
+                dead end.
+              </p>
+              <h3>Photos that match the design</h3>
+              <p>
+                The first lawyer photo looked soft next to the design. I
+                replaced it with a sharper cutout so the portraits match the
+                Figma mockup.
+              </p>
             </div>
           </div>
         </div>
@@ -275,33 +329,72 @@
           <div class="section-head">
             <h2 id="result-h">Result</h2>
             <p>
-              The finished page is live. Use the live demo link to try it at
+              The finished site is live. Use the live demo button to try it at
               your own screen size.
             </p>
           </div>
-          <!-- TODO: swap each placeholder for <img class="shot" src="../../assets/img/FILE.webp" alt="DESCRIBE WHAT IS SHOWN" width="1600" height="1000" loading="lazy"> -->
           <div class="grid-12">
             <figure class="col-span-12 md:col-span-8">
-              <div
-                class="shot-placeholder shot-placeholder--desktop"
-                role="img"
-                aria-label="Screenshot placeholder: Nexora AI on desktop"
-              >
-                Desktop screenshot goes here
+              <div class="shot-frame reveal-wipe">
+                <img
+                  class="shot"
+                  src="../../assets/img/law-firm-site-desktop.webp"
+                  alt="Francis George law firm home page on desktop: dark layout with a portrait, headline and practice areas"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <figcaption>Nexora AI on desktop</figcaption>
+              <figcaption>Francis George Law Firm on desktop</figcaption>
             </figure>
             <figure class="col-span-12 md:col-span-4">
-              <div
-                class="shot-placeholder shot-placeholder--mobile"
-                role="img"
-                aria-label="Screenshot placeholder: Nexora AI on a phone"
-              >
-                Mobile screenshot goes here
+              <div class="shot-frame reveal-wipe">
+                <img
+                  class="shot shot--mobile"
+                  src="../../assets/img/law-firm-site-mobile.webp"
+                  alt="Francis George law firm home page on a phone"
+                  width="780"
+                  height="1248"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <figcaption>Nexora AI on a phone</figcaption>
+              <figcaption>Francis George Law Firm on a phone</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section class="section border-t border-line" aria-labelledby="access-h">
+        <div class="container-site">
+          <div class="section-head">
+            <h2 id="access-h">Accessibility and performance</h2>
+            <p>Lighthouse scores on the live site, December 2026.</p>
+          </div>
+          <ul class="stat-grid" data-stagger>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">Performance</p>
+            </li>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">Accessibility</p>
+            </li>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">Best practices</p>
+            </li>
+            <li class="card stat reveal">
+              <p class="stat__value">100</p>
+              <p class="stat__label">SEO</p>
+            </li>
+          </ul>
+          <p class="mt-8">
+            The site was built for keyboard and screen-reader use, with a skip
+            link, a mobile menu with clear open and close controls, descriptive
+            alt text on photos and labeled form fields.
+          </p>
         </div>
       </section>
 
@@ -314,20 +407,21 @@
             <div class="prose-flow col-span-12 lg:col-span-8">
               <ul>
                 <li>
-                  Practiced and reinforced Flexbox, Grid, positioning, media
-                  queries, transitions, transforms, keyframes, custom
-                  properties, gradients and accessibility fundamentals.
+                  Reading a Figma file as a specification: type scale, colors
+                  and spacing become reusable values in code.
+                </li>
+                <li>
+                  Designs show buttons, not the pages behind them. Filling those
+                  gaps (profiles and a blog) is part of the job.
+                </li>
+                <li>
+                  Balancing fidelity and readability: close to the design, but
+                  with contrast that works for real readers.
                 </li>
               </ul>
               <p>
-                <!-- TODO: your own words -->
-                [Write two or three sentences on what you learned that surprised
-                you.]
-              </p>
-              <p>
-                <!-- TODO: your own words -->
-                [Write two or three sentences on what you would improve or add
-                next.]
+                <!-- TODO: your own words -->[Write two or three sentences on
+                what you would improve or add next.]
               </p>
             </div>
           </div>
@@ -340,21 +434,20 @@
           <nav class="grid-12" aria-label="Project navigation">
             <a
               class="card card-interactive case-link col-span-12 md:col-span-6"
-              href="../weather-app/"
+              href="../golden-spoon/"
               ><span class="case-link__label">Previous project</span
-              ><span class="case-link__title">Weather App</span></a
+              ><span class="case-link__title">The Golden Spoon</span></a
             >
             <a
               class="card card-interactive case-link col-span-12 md:col-span-6"
-              href="../interactive-calculator/"
+              href="../dayloom/"
               ><span class="case-link__label">Next project</span
-              ><span class="case-link__title">Interactive Calculator</span></a
+              ><span class="case-link__title">Dayloom</span></a
             >
           </nav>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container-site">
         <div class="grid-12">
@@ -378,9 +471,11 @@
                 <a href="https://github.com/muhammadakashcodes">GitHub</a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/muhammadakashcodes"
+                  >LinkedIn</a
+                >
               </li>
-              <li><a href="mailto:your.email@example.com">Email</a></li>
+              <li><a href="mailto:muhammadakashcodes@gmail.com">Email</a></li>
             </ul>
           </div>
         </div>

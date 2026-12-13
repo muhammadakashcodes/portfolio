@@ -48,6 +48,18 @@ htmlFiles(ROOT).forEach(function (file) {
     });
 });
 
+// Every image used by a page must exist
+htmlFiles(ROOT).forEach(function (file) {
+  const txt = fs.readFileSync(file, 'utf8');
+  const re = /<img[^>]*?\ssrc="([^"]+)"/g;
+  let m;
+  while ((m = re.exec(txt))) {
+    if (/^(https?:|data:)/.test(m[1])) continue;
+    const target = path.resolve(path.dirname(file), m[1]);
+    if (!fs.existsSync(target)) problems.push(path.relative(ROOT, file) + '  image missing: ' + m[1]);
+  }
+});
+
 // Résumé must exist and must not be the placeholder file
 const pdf = path.join(ROOT, "assets", "Muhammad-Akash-Resume.pdf");
 if (!fs.existsSync(pdf)) {

@@ -68,10 +68,11 @@
     </script>
     <script src="../js/nav.js" defer></script>
     <script src="../js/main.js" defer></script>
+    <script src="../js/motion.js" defer></script>
     <script src="../js/projects.js" defer></script>
-    <!-- TODO: same project-link and screenshot TODOs as index.html -->
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header" data-site-header>
@@ -145,8 +146,9 @@
         <div class="container-site">
           <h1 id="page-h">Projects</h1>
           <p class="mt-4">
-            Everything I've built so far, from landing pages to small apps. Each
-            one has a short case study.
+            Three projects: a SaaS landing page, a restaurant website rebuilt
+            from an outdated site, and a law firm website built from a Figma
+            design. Each one has a case study.
           </p>
         </div>
       </section>
@@ -165,31 +167,28 @@
               data-filter="all"
               aria-pressed="true"
             >
-              All
-            </button>
-            <button
+              All</button
+            ><button
               class="filter-btn"
               type="button"
-              data-filter="landing-page"
+              data-filter="saas"
               aria-pressed="false"
             >
-              Landing pages
-            </button>
-            <button
+              SaaS landing page</button
+            ><button
               class="filter-btn"
               type="button"
-              data-filter="javascript"
+              data-filter="business"
               aria-pressed="false"
             >
-              JavaScript apps
-            </button>
-            <button
+              Business website</button
+            ><button
               class="filter-btn"
               type="button"
-              data-filter="api"
+              data-filter="figma"
               aria-pressed="false"
             >
-              API projects
+              Figma to code
             </button>
           </div>
           <p
@@ -203,33 +202,49 @@
             <li
               class="col-span-12 md:col-span-6 lg:col-span-4"
               data-project
-              data-category="landing-page"
+              data-category="saas"
             >
-              <article class="card card-interactive project-card reveal h-full">
-                <div
-                  class="project-card__placeholder"
-                  role="img"
-                  aria-label="Screenshot placeholder for Nexora AI"
-                >
-                  Screenshot goes here
+              <article class="card card-interactive project-card h-full">
+                <div class="project-card__media-wrap">
+                  <img
+                    class="project-card__media"
+                    src="../assets/img/dayloom-desktop.webp"
+                    alt="Dayloom home page with the headline Plan your day, Dayloom handles the rest, and a preview of a daily plan"
+                    width="1440"
+                    height="900"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                  <span class="project-card__cue" aria-hidden="true"
+                    >View case study</span
+                  >
                 </div>
                 <div class="project-card__body">
-                  <h2 class="text-xl">Nexora AI</h2>
-                  <p>Premium AI productivity SaaS landing page.</p>
+                  <h2 class="text-xl">Dayloom</h2>
+                  <p>
+                    SaaS landing page for a daily planning tool, with light and
+                    dark themes and a full set of supporting pages.
+                  </p>
                   <ul class="tag-list">
                     <li class="tag">HTML</li>
-                    <li class="tag">CSS</li>
-                    <li class="tag">Responsive design</li>
+                    <li class="tag">Tailwind CSS</li>
+                    <li class="tag">JavaScript</li>
                   </ul>
                   <div class="project-card__links">
-                    <a class="link-action" href="#"
-                      >Live demo<span class="sr-only"> of Nexora AI</span></a
+                    <a
+                      class="link-action"
+                      href="https://muhammadakashcodes.github.io/dayloom/"
+                      >Live demo<span class="sr-only"> of Dayloom</span></a
                     >
-                    <a class="link-action" href="#"
-                      >Code<span class="sr-only"> for Nexora AI</span></a
+                    <a
+                      class="link-action"
+                      href="https://github.com/muhammadakashcodes/dayloom"
+                      >Code<span class="sr-only"> for Dayloom</span></a
                     >
-                    <a class="link-action" href="nexora-ai/index.html"
-                      >Case study<span class="sr-only"> for Nexora AI</span></a
+                    <a
+                      class="link-action link-stretch"
+                      href="../projects/dayloom/"
+                      >Case study<span class="sr-only"> for Dayloom</span></a
                     >
                   </div>
                 </div>
@@ -238,43 +253,52 @@
             <li
               class="col-span-12 md:col-span-6 lg:col-span-4"
               data-project
-              data-category="javascript"
+              data-category="business"
             >
-              <article class="card card-interactive project-card reveal h-full">
-                <div
-                  class="project-card__placeholder"
-                  role="img"
-                  aria-label="Screenshot placeholder for Interactive Calculator"
-                >
-                  Screenshot goes here
+              <article class="card card-interactive project-card h-full">
+                <div class="project-card__media-wrap">
+                  <img
+                    class="project-card__media"
+                    src="../assets/img/golden-spoon-desktop.webp"
+                    alt="The Golden Spoon home page with the headline Slow-cooked classics, served with quiet luxury, and Call now and View menu buttons"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="project-card__cue" aria-hidden="true"
+                    >View case study</span
+                  >
                 </div>
                 <div class="project-card__body">
-                  <h2 class="text-xl">Interactive Calculator</h2>
+                  <h2 class="text-xl">The Golden Spoon</h2>
                   <p>
-                    Dark minimalist calculator with history and keyboard
-                    support.
+                    Restaurant website rebuilt from an outdated, desktop-only
+                    site: tabbed menu, gallery, hours, map and table requests.
                   </p>
                   <ul class="tag-list">
                     <li class="tag">HTML</li>
-                    <li class="tag">CSS</li>
+                    <li class="tag">Tailwind CSS</li>
                     <li class="tag">JavaScript</li>
                   </ul>
                   <div class="project-card__links">
-                    <a class="link-action" href="#"
+                    <a
+                      class="link-action"
+                      href="https://muhammadakashcodes.github.io/goldenSpoon/"
                       >Live demo<span class="sr-only">
-                        of Interactive Calculator</span
-                      ></a
-                    >
-                    <a class="link-action" href="#"
-                      >Code<span class="sr-only">
-                        for Interactive Calculator</span
+                        of The Golden Spoon</span
                       ></a
                     >
                     <a
                       class="link-action"
-                      href="interactive-calculator/index.html"
+                      href="https://github.com/muhammadakashcodes/goldenSpoon"
+                      >Code<span class="sr-only"> for The Golden Spoon</span></a
+                    >
+                    <a
+                      class="link-action link-stretch"
+                      href="../projects/golden-spoon/"
                       >Case study<span class="sr-only">
-                        for Interactive Calculator</span
+                        for The Golden Spoon</span
                       ></a
                     >
                   </div>
@@ -284,46 +308,55 @@
             <li
               class="col-span-12 md:col-span-6 lg:col-span-4"
               data-project
-              data-category="javascript api"
+              data-category="business figma"
             >
-              <article class="card card-interactive project-card reveal h-full">
-                <div
-                  class="project-card__placeholder"
-                  role="img"
-                  aria-label="Screenshot placeholder for Weather App"
-                >
-                  Screenshot goes here
+              <article class="card card-interactive project-card h-full">
+                <div class="project-card__media-wrap">
+                  <img
+                    class="project-card__media"
+                    src="../assets/img/law-firm-site-desktop.webp"
+                    alt="Francis George law firm home page with a portrait of the solicitor advocate and the headline Francis George, Solicitor Advocate"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="project-card__cue" aria-hidden="true"
+                    >View case study</span
+                  >
                 </div>
                 <div class="project-card__body">
-                  <h2 class="text-xl">Weather App</h2>
+                  <h2 class="text-xl">Francis George Law Firm</h2>
                   <p>
-                    Real-time weather app with a weather-adaptive theme, built
-                    on live Open-Meteo data.
+                    Law firm website built from a Figma design, with lawyer
+                    profiles, a blog and a consultation form.
                   </p>
                   <ul class="tag-list">
                     <li class="tag">HTML</li>
                     <li class="tag">CSS</li>
                     <li class="tag">JavaScript</li>
-                    <li class="tag">Open-Meteo API</li>
+                    <li class="tag">Figma</li>
                   </ul>
                   <div class="project-card__links">
-                    <a class="link-action" href="#"
-                      >Live demo<span class="sr-only"> of Weather App</span></a
-                    >
-                    <a class="link-action" href="#"
-                      >Live demo<span class="sr-only"> of Weather App</span></a
-                    >
-                    <a class="link-action" href="#"
-                      >Code<span class="sr-only"> for Weather App</span></a
-                    >
-                    <a class="link-action" href="weather-app/"
-                      >Case study<span class="sr-only">
-                        for Weather App</span
+                    <a
+                      class="link-action"
+                      href="https://muhammadakashcodes.github.io/lawFirmSite/"
+                      >Live demo<span class="sr-only">
+                        of Francis George Law Firm</span
                       ></a
                     >
-                    <a class="link-action" href="weather-app/index.html"
+                    <a
+                      class="link-action"
+                      href="https://github.com/muhammadakashcodes/lawFirmSite"
+                      >Code<span class="sr-only">
+                        for Francis George Law Firm</span
+                      ></a
+                    >
+                    <a
+                      class="link-action link-stretch"
+                      href="../projects/law-firm-site/"
                       >Case study<span class="sr-only">
-                        for Weather App</span
+                        for Francis George Law Firm</span
                       ></a
                     >
                   </div>
@@ -331,7 +364,6 @@
               </article>
             </li>
           </ul>
-
           <p class="empty-state" data-filter-empty hidden>
             No projects in this category yet.
           </p>
@@ -362,9 +394,11 @@
                 <a href="https://github.com/muhammadakashcodes">GitHub</a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/muhammadakashcodes"
+                  >LinkedIn</a
+                >
               </li>
-              <li><a href="mailto:your.email@example.com">Email</a></li>
+              <li><a href="mailto:muhammadakashcodes@gmail.com">Email</a></li>
             </ul>
           </div>
         </div>
