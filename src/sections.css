@@ -472,5 +472,7 @@
 }
 
 @layer components {
-  .contact-list li { min-width: 0; }
+  .contact-list li {
+    min-width: 0;
+  }
 }
